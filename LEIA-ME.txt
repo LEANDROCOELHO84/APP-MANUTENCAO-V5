@@ -1,0 +1,41 @@
+================================================================
+  Gestão de Chamados + Frota — CRN GROUP
+  WhatsApp · Drive · PDF · Excel · Relatórios · Frota
+================================================================
+App: https://appmanutencaogit-xp3czwrvazfigblbmjwjr2.streamlit.app
+
+Leia também: AUTOMACOES.md | REVISAO.md | FROTA.md
+
+INSTALAÇÃO / DEPLOY
+-------------------
+1. Extraia esta pasta (ou clone o repositório).
+2. pip install -r requirements.txt
+3. Configure .streamlit/secrets.toml (veja AUTOMACOES.md)
+4. streamlit run app.py
+
+Streamlit Cloud:
+  - Repositório Git com estes arquivos na raiz
+  - Main file: app.py
+  - Secrets no painel do app (Settings → Secrets)
+
+MÓDULOS
+-------
+  app.py                         → interface Streamlit
+  database.py                    → banco e regras de negócio
+  frota.py                       → NOVO: frota (carros/caminhões)
+  whatsapp_api.py / integracoes  → WhatsApp na conclusão
+  google_midia.py + apps_script  → fotos no Google Drive
+  gerar_relatorio_preventiva.py  → PDF preventiva
+  exportar_excel.py              → exportações .xlsx
+  relatorios_gestao.py           → MTTR, FTFR, backlog…
+  notificacoes.py                → alertas no app
+  theme.py                       → tema visual CRN
+
+FROTA (novo)
+------------
+  Equipe de Manutenção → seção "🚗 Frota"
+  Administrador        → aba "🚗 Frota"
+  Ver FROTA.md para detalhes (PM, checklist, combustível, OS).
+
+Não inclui secrets reais. Mantenha banco_chamados.db no deploy
+se quiser preservar dados locais (no Cloud o dual-write usa SQLite Cloud).
